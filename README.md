@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit AI Chat
 
-## Getting Started
+A small full-stack chat app with a Next.js App Router frontend and a FastAPI
+backend that calls the OpenAI Chat Completions API.
 
-First, run the development server:
+## Project structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+backend/
+  main.py
+  requirements.txt
+  .env.example
+frontend/
+  src/
+    app/
+    components/
+  package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run the backend
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Python 3.10 or newer is recommended.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
 
-## Learn More
+Add your key to `backend/.env` as `OPENAI_API_KEY=...`, then start the API from
+the `backend/` directory:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+uvicorn main:app --reload
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The API listens on `http://localhost:8000`. `GET /health` checks availability;
+the chat endpoint is `POST /api/chat`. Set `OPENAI_MODEL` to change the default
+model (`gpt-4o-mini`) and `FRONTEND_ORIGINS` to a comma-separated list of
+allowed frontend origins.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run the frontend
 
-## Deploy on Vercel
+In another terminal:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cd frontend
+npm install
+cp .env.local.example .env.local
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000). Set
+`NEXT_PUBLIC_API_URL` in `frontend/.env.local` if the backend runs elsewhere.
+
+Never commit `backend/.env` or put an API key in a `NEXT_PUBLIC_` variable.
